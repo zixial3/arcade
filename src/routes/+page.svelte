@@ -3,6 +3,9 @@
 	import GameLink from '#lib/components/GameLink.svelte';
 
 	const previewTiles = [64, 128, 256, 2048];
+
+	/** A 5×5 corner of a battleship board: s = ship, h = hit, m = miss. */
+	const previewSea = ['..m..', '.shh.', '..m..', 's...m', 's.m..'];
 </script>
 
 <svelte:head>
@@ -11,7 +14,7 @@
 </svelte:head>
 
 <h1 class="page-title">welcome</h1>
-<p>A small arcade of browser games, built by hand.</p>
+<p>A small arcade of browser games, built by hand. Battleship is two-player: log in to play.</p>
 
 <ul class="games">
 	<li>
@@ -29,6 +32,15 @@
 			<span class="preview-2048" aria-hidden="true">
 				{#each previewTiles as value (value)}
 					<span style:background-color="var(--tile-{value})">{value}</span>
+				{/each}
+			</span>
+		</GameLink>
+	</li>
+	<li>
+		<GameLink href={resolve('/games/battleship')} label="play battleship">
+			<span class="preview-sea" aria-hidden="true">
+				{#each previewSea.join('') as square, index (index)}
+					<span class="sea sea--{square}"></span>
 				{/each}
 			</span>
 		</GameLink>
@@ -59,6 +71,31 @@
 		color: #ffffff;
 		font-family: var(--font-serif);
 		font-size: var(--step-1);
+	}
+
+	.preview-sea {
+		display: grid;
+		grid-template-columns: repeat(5, 1fr);
+		gap: 2px;
+		height: 100%;
+		border: 2px solid var(--color-ink);
+		background-color: var(--color-bg);
+	}
+
+	.sea {
+		background-color: var(--color-water);
+	}
+
+	.sea--s {
+		background-color: var(--color-ship);
+	}
+
+	.sea--h {
+		background-color: var(--color-accent);
+	}
+
+	.sea--m {
+		background: radial-gradient(circle, var(--color-ink) 18%, var(--color-water) 22%);
 	}
 
 	.preview-2048 span:first-child {

@@ -2,16 +2,27 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import type { NavLink } from '#lib/nav.js';
+	import type { User } from '#lib/types.js';
+	import AccountMenu from './AccountMenu.svelte';
 
 	interface Props {
 		name: { first: string; last: string };
 		links: NavLink[];
+		user: User | null;
 	}
 
-	let { name, links }: Props = $props();
+	let { name, links, user }: Props = $props();
 
 	const trim = (path: string) => path.replace(/\/$/, '') || '/';
 	let currentPath = $derived(trim(page.url.pathname));
+
+	/** A section is current on its own page and on any page below it (e.g. one game). */
+	function isCurrent(href: string) {
+		const target = trim(href);
+		return target === '/'
+			? currentPath === '/'
+			: currentPath === target || currentPath.startsWith(`${target}/`);
+	}
 </script>
 
 <header class="site-header">
@@ -24,23 +35,28 @@
 			{#each links as link (link.href)}
 				{@const href = resolve(link.href)}
 				<li>
-					<a class="nav-link" {href} aria-current={trim(href) === currentPath ? 'page' : undefined}>
+					<a class="nav-link" {href} aria-current={isCurrent(href) ? 'page' : undefined}>
 						{link.label}
 					</a>
 				</li>
 			{/each}
 		</ul>
 	</nav>
+	<AccountMenu {user} {currentPath} />
 </header>
 
 <style>
-	/* Mobile first: name on top, nav fixed to the bottom of the screen */
+	/* Mobile first: name and account on top, nav fixed to the bottom of the screen */
 	.site-header {
 		position: sticky;
 		top: 0;
 		z-index: 10;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-3);
 		margin-inline: calc(-1 * var(--space-4));
-		padding: var(--space-3) var(--space-4);
+		padding: var(--space-2) var(--space-4);
 		background-color: var(--color-bg);
 		border-bottom: 1px solid var(--color-line);
 	}
@@ -70,7 +86,7 @@
 		bottom: 0;
 		left: 0;
 		display: flex;
-		justify-content: space-around;
+		justify-content: space-between;
 		padding: 0 var(--space-1) env(safe-area-inset-bottom, 0px);
 		list-style: none;
 		background-color: var(--color-bg);
@@ -83,9 +99,8 @@
 		justify-content: center;
 		min-width: var(--tap-target);
 		min-height: var(--mobile-nav-height);
-		padding-inline: var(--space-1);
 		font-family: var(--font-serif);
-		font-size: 1rem;
+		font-size: 0.85rem;
 		font-weight: 300;
 		text-decoration: none;
 	}
@@ -101,13 +116,22 @@
 		text-decoration-thickness: 1px;
 	}
 
+	@media (min-width: 30rem) {
+		.nav-list {
+			justify-content: space-around;
+		}
+
+		.nav-link {
+			font-size: 1rem;
+		}
+	}
+
 	@media (min-width: 48rem) {
 		.site-header {
 			top: var(--space-8);
 			grid-column: 2;
 			grid-row: 1 / span 2;
 			align-self: start;
-			display: flex;
 			flex-direction: column;
 			align-items: flex-end;
 			gap: var(--space-6);
@@ -134,7 +158,6 @@
 		.nav-link {
 			justify-content: flex-end;
 			min-height: var(--tap-target);
-			padding-inline: 0;
 			font-size: 1.9rem;
 		}
 

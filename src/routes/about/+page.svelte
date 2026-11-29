@@ -17,6 +17,8 @@
 	<h6><a href={resolve('/crossword')}>the mini crossword</a></h6>
 	<h5>project 2</h5>
 	<h6><a href={resolve('/2048')}>2048</a></h6>
+	<h5>project 3</h5>
+	<h6><a href={resolve('/games/battleship')}>battleship</a></h6>
 </section>
 
 <section aria-labelledby="education-title">

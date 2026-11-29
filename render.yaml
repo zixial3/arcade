@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: arcade
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: node build
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: '24'
+      # Base URL of the arcade-api service, e.g. https://arcade-api.onrender.com
+      - key: API_URL
+        sync: false
+      # The public URL of this app, so SvelteKit's form actions pass the CSRF origin check.
+      - key: ORIGIN
+        sync: false
