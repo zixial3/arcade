@@ -48,3 +48,22 @@ export interface ShotResult {
 	hit: boolean;
 	sunk: string | null;
 }
+
+export interface RoomSummary {
+	id: string;
+	status: 'lobby' | 'playing' | 'finished';
+	hostId: string;
+	minPlayers: number;
+	maxPlayers: number;
+	players: { id: string; username: string; hasAvatar: boolean; connected: boolean }[];
+	createdAt: string;
+}
+
+export interface HighScore {
+	userId: string;
+	username: string;
+	hasAvatar: boolean;
+	wins: number;
+	liarsDice: number;
+	battleship: number;
+}

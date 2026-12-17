@@ -17,11 +17,12 @@
 	let currentPath = $derived(trim(page.url.pathname));
 
 	/** A section is current on its own page and on any page below it (e.g. one game). */
-	function isCurrent(href: string) {
-		const target = trim(href);
-		return target === '/'
-			? currentPath === '/'
-			: currentPath === target || currentPath.startsWith(`${target}/`);
+	function isCurrent(link: NavLink, href: string) {
+		const within = (target: string) =>
+			target === '/'
+				? currentPath === '/'
+				: currentPath === target || currentPath.startsWith(`${target}/`);
+		return within(trim(href)) || (link.also ?? []).some(within);
 	}
 </script>
 
@@ -35,7 +36,7 @@
 			{#each links as link (link.href)}
 				{@const href = resolve(link.href)}
 				<li>
-					<a class="nav-link" {href} aria-current={isCurrent(href) ? 'page' : undefined}>
+					<a class="nav-link" {href} aria-current={isCurrent(link, href) ? 'page' : undefined}>
 						{link.label}
 					</a>
 				</li>

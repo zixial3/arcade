@@ -1,7 +1,10 @@
 import { API_URL } from '$app/env/private';
 
+/** Where browsers open their WebSocket: the API itself, at /ws (ws:// or wss://). */
+export const REALTIME_URL = `${API_URL.replace(/^http/, 'ws')}/ws`;
+
 /**
- * The only way the app talks to arcade-api. It runs on the SvelteKit server,
+ * The only way the app talks to arcade-api over HTTP. It runs on the SvelteKit server,
  * so the browser never sees the API's address or the session token.
  */
 

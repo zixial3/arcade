@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { asset, resolve } from '$app/paths';
 	import GameLink from '#lib/components/GameLink.svelte';
+	import Die from '#lib/components/dice/Die.svelte';
 
 	const previewTiles = [64, 128, 256, 2048];
 
@@ -14,7 +15,10 @@
 </svelte:head>
 
 <h1 class="page-title">welcome</h1>
-<p>A small arcade of browser games, built by hand. Battleship is two-player: log in to play.</p>
+<p>
+	A small arcade of browser games, built by hand. Battleship and Liar's Dice are multiplayer: log in
+	to play.
+</p>
 
 <ul class="games">
 	<li>
@@ -45,6 +49,15 @@
 			</span>
 		</GameLink>
 	</li>
+	<li>
+		<GameLink href={resolve('/games/liars-dice')} label="play liar's dice">
+			<span class="preview-dice" aria-hidden="true">
+				{#each [5, 1, 3, 6] as face (face)}
+					<Die {face} size="large" decorative />
+				{/each}
+			</span>
+		</GameLink>
+	</li>
 </ul>
 
 <style>
@@ -71,6 +84,14 @@
 		color: #ffffff;
 		font-family: var(--font-serif);
 		font-size: var(--step-1);
+	}
+
+	.preview-dice {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		place-items: center;
+		height: 100%;
+		border: 2px solid var(--color-ink);
 	}
 
 	.preview-sea {
